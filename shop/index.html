@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="xc-root" content="../">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>直屬代理・叫貨專區</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="叫貨專區">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../assets/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/splash/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../assets/splash/splash-2048x2732.png">
+<link rel="icon" href="../assets/icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../core/ui.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body class="xc xc-has-tabbar" data-app="order">
+<header class="xc-topbar of-top" id="topbar">
+  <a class="of-brand" href="#/shop" aria-label="回到首頁">
+    <img src="../assets/img/logo-mark-sm.png" alt="星慈">
+    <span>叫貨專區</span>
+  </a>
+  <nav class="of-topnav" id="topnav" aria-label="叫貨專區導覽"></nav>
+  <div class="of-who" id="who"></div>
+</header>
+<main class="xc-main of-main"><div class="xc-page of-page" id="view"></div></main>
+<nav class="xc-tabbar of-tabbar" id="tabbar" aria-label="叫貨專區導覽"></nav>
+<script>window.XC_DEPLOY = true;</script>
+<script src="../config.js"></script>
+<script src="../core/gas.js"></script>
+<script src="../core/data.js"></script>
+<script src="../core/pricing.js"></script>
+<script src="../core/store.js"></script>
+<script src="../core/blobs.js"></script>
+<script src="../core/ui.js"></script>
+<script src="../core/line-preview.js"></script>
+<script src="../core/photos.js"></script>
+<script src="order.js"></script>
+<script>
+/* PWA：註冊 service worker（只快取外殼；資料一律經網路向資料中心取得） */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* 不影響使用 */ }); });
+}
+</script>
+</body>
+</html>
