@@ -1,0 +1,308 @@
+{
+ "source": "product_photos/raw",
+ "photos": {
+  "p-hair-wash": [
+   {
+    "src": "assets/products/p-hair-wash.webp?v=04817126",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草活髮浴_2.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-wash-2.webp?v=09cb5330",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草活髮浴_1.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-wash-3.webp?v=da0479a5",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草系列_組合_2.jpg"
+   }
+  ],
+  "p-microcrystal": [
+   {
+    "src": "assets/products/p-microcrystal.webp?v=eb079217",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "真心激光活膚微晶_1.jpg"
+   },
+   {
+    "src": "assets/products/p-microcrystal-2.webp?v=6651095d",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "真心激光活膚微晶_2.jpg"
+   },
+   {
+    "src": "assets/products/p-microcrystal-3.webp?v=dd940afe",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "真心激光活膚微晶_3.jpg"
+   }
+  ],
+  "p-hair-cream": [
+   {
+    "src": "assets/products/p-hair-cream.webp?v=432c9516",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草護髮霜_2.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-cream-2.webp?v=bebacf73",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草護髮霜_1.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-cream-3.webp?v=da0479a5",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草系列_組合_2.jpg"
+   }
+  ],
+  "p-hair-tonic": [
+   {
+    "src": "assets/products/p-hair-tonic.webp?v=d26c6179",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草養髮液_2.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-tonic-2.webp?v=3a9c8e3c",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草養髮液_1.jpg"
+   },
+   {
+    "src": "assets/products/p-hair-tonic-3.webp?v=da0479a5",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "大地種草系列_組合_2.jpg"
+   }
+  ],
+  "p-aplus-mask": [
+   {
+    "src": "assets/products/p-aplus-mask.webp?v=cb192033",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "A+逆時真面膜_官方_1.jpg"
+   },
+   {
+    "src": "assets/products/p-aplus-mask-2.webp?v=2d05178b",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "A+逆時真面膜_官方_1.jpg（原圖光影）"
+   }
+  ],
+  "p-spot-mask": [
+   {
+    "src": "assets/products/p-spot-mask.webp?v=b2e95133",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈面膜_3.jpg（指定主圖）"
+   },
+   {
+    "src": "assets/products/p-spot-mask-2.webp?v=0988b424",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈面膜_1.jpg"
+   },
+   {
+    "src": "assets/products/p-spot-mask-3.webp?v=feab003b",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈面膜_2.jpg"
+   },
+   {
+    "src": "assets/products/p-spot-mask-4.webp?v=35576cc2",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈面膜_3.jpg"
+   }
+  ],
+  "p-spot-capsule": [
+   {
+    "src": "assets/products/p-spot-capsule.webp?v=83579631",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈膠囊_1.jpg"
+   },
+   {
+    "src": "assets/products/p-spot-capsule-2.webp?v=1fd62015",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈膠囊_2.jpg"
+   },
+   {
+    "src": "assets/products/p-spot-capsule-3.webp?v=c54a2ded",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈膠囊_3.jpg"
+   }
+  ],
+  "p-cleanser": [
+   {
+    "src": "assets/products/p-cleanser.webp?v=699b2a56",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "深深淨化洗顏露_1.jpg"
+   },
+   {
+    "src": "assets/products/p-cleanser-2.webp?v=265a749a",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "深深淨化洗顏露_2.jpg"
+   },
+   {
+    "src": "assets/products/p-cleanser-3.webp?v=1cc4770a",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "深深淨化洗顏露_3.jpg"
+   }
+  ],
+  "p-toner": [
+   {
+    "src": "assets/products/p-toner.webp?v=7d14c152",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "放肆拋光調理液_1.jpg"
+   },
+   {
+    "src": "assets/products/p-toner-2.webp?v=ff4ccef5",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "放肆拋光調理液_2.jpg"
+   },
+   {
+    "src": "assets/products/p-toner-3.webp?v=0d6ae1ec",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "放肆拋光調理液_3.jpg"
+   }
+  ],
+  "p-cream": [
+   {
+    "src": "assets/products/p-cream.webp?v=313445cc",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "晶瑩剔透煥顏霜_1.jpg"
+   },
+   {
+    "src": "assets/products/p-cream-2.webp?v=78e88cde",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "晶瑩剔透煥顏霜_官方長圖.jpg（指定情境照）"
+   },
+   {
+    "src": "assets/products/p-cream-3.webp?v=8ff6c010",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "晶瑩剔透煥顏霜_2.jpg"
+   },
+   {
+    "src": "assets/products/p-cream-4.webp?v=873d1388",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "晶瑩剔透煥顏霜_3.jpg"
+   }
+  ],
+  "p-yes": [
+   {
+    "src": "assets/products/p-yes.webp?v=775b8847",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "YES夜素_1.jpg"
+   },
+   {
+    "src": "assets/products/p-yes-2.webp?v=5cf452b8",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "YES夜素_2.jpg"
+   },
+   {
+    "src": "assets/products/p-yes-3.webp?v=2a35e329",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "YES夜素_3.jpg"
+   }
+  ],
+  "p-bye": [
+   {
+    "src": "assets/products/p-bye.webp?v=f0e0c7b2",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "BYE光波_2.jpg"
+   }
+  ],
+  "p-exosome": [
+   {
+    "src": "assets/products/p-exosome.webp?v=00e3c0fd",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "純真高活性外泌體_官方_1.png"
+   },
+   {
+    "src": "assets/products/p-exosome-2.webp?v=5762c348",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "純真高活性外泌體_官方_1.png（原圖光影）"
+   }
+  ],
+  "t-green-mask": [
+   {
+    "src": "assets/products/t-green-mask.webp?v=0988b424",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "聚光燈面膜_1.jpg（指定主圖）"
+   }
+  ],
+  "t-gold-mask": [
+   {
+    "src": "assets/products/t-gold-mask.webp?v=dc1894a2",
+    "w": 800,
+    "h": 800,
+    "fit": "cover",
+    "name": "A+逆時真面膜_官方_1.jpg（指定主圖）"
+   }
+  ]
+ }
+}
