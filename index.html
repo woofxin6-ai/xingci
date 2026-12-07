@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星慈・關係經營管理中心</title>
+<meta name="description" content="直屬代理叫貨、貨款帳務、出貨進度與關係節點的管理中心">
+<meta name="theme-color" content="#16181D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="星慈">
+<link rel="icon" href="assets/icons/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="preload" href="assets/img/logo-wordmark.png" as="image">
+<link rel="stylesheet" href="core/ui.css">
+<style>
+  :root {
+    --pearl: #F6F1E8;
+    --pearl-hi: #FDFBF7;
+    --obsidian: #16181D;
+    --gold: #B8975A;
+    --gold-hi: #E8D3A2;
+    --gold-deep: #8C6E37;
+    --ink-2: #4A4C52;
+  }
+  html, body { margin: 0; }
+  body.home {
+    min-height: 100vh; color: var(--obsidian); background: var(--pearl);
+    font: 400 15px/1.7 var(--xc-font); letter-spacing: .02em; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  .home a { text-decoration: none; }
+  .card { color: inherit; }
+  .home :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 999px; }
+
+  /* ---------- 導覽列 ---------- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(18px, 4vw, 56px); background: linear-gradient(180deg, #121419, #1B1D23);
+    box-shadow: 0 1px 0 rgba(184, 151, 90, .55), 0 10px 30px -18px rgba(0, 0, 0, .6);
+  }
+  .bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-hi) 30%, var(--gold) 70%, transparent); opacity: .9; }
+  .bar__brand { display: flex; align-items: center; gap: 14px; }
+  .bar__mark {
+    width: 74px; height: 44px; flex: none;
+    background: linear-gradient(115deg, #C9A86A 10%, #F3E2B8 42%, #B8975A 60%, #E3CB95 85%);
+    -webkit-mask: var(--mark-mask) center/contain no-repeat; mask: var(--mark-mask) center/contain no-repeat;
+    --mark-mask: url("data:image/png;base64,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");
+  }
+  .bar__name { font: 600 15px/1 var(--xc-serif); letter-spacing: .32em; color: #EADBB8; white-space: nowrap; }
+  .bar__links { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
+  .bar__link { position: relative; font: 500 14px/1 var(--xc-font); letter-spacing: .2em; color: rgba(243, 236, 222, .78); padding: 8px 0; transition: color .3s; }
+  .bar__link::after { content: ''; position: absolute; left: 50%; right: 50%; bottom: 0; height: 1px; background: var(--gold); transition: left .4s, right .4s; }
+  .bar__link:hover { color: #fff; }
+  .bar__link:hover::after { left: 0; right: 0; }
+  .bar__pill {
+    display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer;
+    background: transparent; color: #EADBB8; font: 500 13px/1 var(--xc-font); letter-spacing: .16em;
+    box-shadow: inset 0 0 0 1px rgba(232, 211, 162, .6);
+  }
+  .bar__pill svg { width: 16px; height: 16px; }
+  .bar__pill:hover { background: rgba(232, 211, 162, .08); }
+  .bar__sep { width: 1px; height: 22px; background: rgba(232, 211, 162, .3); }
+
+  /* ---------- 主視覺 ---------- */
+  .hero {
+    position: relative; min-height: max(640px, 100vh); padding: 68px 0 0; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(60% 55% at 30% 42%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(45% 40% at 80% 30%, rgba(255, 250, 240, .9), rgba(255, 250, 240, 0) 70%),
+      linear-gradient(160deg, #FBF8F2 0%, #F3EDE2 55%, #EDE5D7 100%);
+  }
+  .hero__fx { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .hero__inner {
+    position: relative; max-width: 1320px; min-height: calc(max(640px, 100vh) - 68px - 200px); margin: 0 auto; padding: 32px clamp(20px, 5vw, 72px) 0;
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 72px);
+  }
+  .mark { position: relative; justify-self: center; width: min(100%, 600px); }
+  .mark img { width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(60, 44, 18, .14)); }
+  .mark__glint { position: absolute; left: 56.2%; top: 11.4%; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .mark__glint svg { width: 100%; height: 100%; animation: glint 5.5s ease-in-out 1.6s infinite; transform-origin: 50% 50%; opacity: 0; }
+  @keyframes glint { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 12% { opacity: 1; transform: scale(1) rotate(20deg); } 26% { opacity: 0; transform: scale(.5) rotate(45deg); } }
+
+  .copy { position: relative; padding-left: clamp(24px, 3vw, 44px); }
+  .copy::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 8px; width: 1px; background: linear-gradient(180deg, transparent, var(--gold) 18%, var(--gold) 70%, transparent); transform: rotate(4deg); transform-origin: top; }
+  .copy__title { margin: 0; font: 600 clamp(30px, 3.3vw, 46px)/1.42 var(--xc-serif); letter-spacing: .16em; color: var(--obsidian); }
+  .copy__title span { display: block; }
+  .copy__title span + span { padding-left: 1.4em; }
+  .copy__desc { margin: 22px 0 0; max-width: 30em; text-wrap: balance; color: var(--ink-2); font-size: 15px; line-height: 2; letter-spacing: .1em; }
+  .entries { display: flex; flex-wrap: wrap; gap: 18px 16px; margin-top: 38px; }
+  .entry { display: flex; flex-direction: column; gap: 10px; }
+  .entry__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 24px; border-radius: 999px;
+    font: 600 15px/1 var(--xc-serif); letter-spacing: .12em; white-space: nowrap; transition: transform .25s cubic-bezier(.2, .7, .1, 1), box-shadow .35s;
+  }
+  .entry__btn svg { width: 18px; height: 18px; flex: none; }
+  .entry__btn .arw { width: 14px; height: 14px; margin-left: 2px; transition: transform .3s; }
+  .entry__btn:hover .arw { transform: translateX(4px); }
+  .entry__btn:active { transform: scale(.98); }
+  .entry__btn--dark {
+    color: #EFDDB3; background: linear-gradient(180deg, #24262D, #101115);
+    box-shadow: inset 0 0 0 1px rgba(232, 211, 162, .55), inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 34px -18px rgba(16, 17, 21, .85);
+  }
+  .entry__btn--dark:hover { box-shadow: inset 0 0 0 1px rgba(232, 211, 162, .9), inset 0 1px 0 rgba(255, 255, 255, .1), 0 22px 40px -18px rgba(16, 17, 21, .9); }
+  .entry__btn--light {
+    color: var(--gold-deep); background: linear-gradient(180deg, #FFFFFF, #FAF6EE);
+    box-shadow: inset 0 0 0 1px rgba(184, 151, 90, .75), 0 14px 30px -20px rgba(110, 84, 40, .55);
+  }
+  .entry__btn--light:hover { box-shadow: inset 0 0 0 1.5px var(--gold), 0 18px 34px -20px rgba(110, 84, 40, .6); }
+  .entry__note { padding-left: 24px; font-size: 13px; color: #74695A; letter-spacing: .08em; }
+
+  /* ---------- 能力卡 ---------- */
+  .abilities { position: relative; z-index: 2; max-width: 1320px; margin: -6px auto 0; padding: 0 clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .card {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: 68px 1fr; align-items: start; gap: 18px; min-height: 168px; padding: 26px 24px 48px;
+    border-radius: 18px; background: linear-gradient(170deg, rgba(255, 255, 255, .96), rgba(251, 247, 240, .92));
+    box-shadow: inset 0 0 0 1px rgba(184, 151, 90, .32), 0 24px 50px -30px rgba(80, 60, 25, .45);
+    transition: transform .4s cubic-bezier(.2, .7, .1, 1), box-shadow .4s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(184, 151, 90, .6), 0 30px 60px -30px rgba(80, 60, 25, .55); }
+  .card__icon {
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #E6CE97;
+    background: radial-gradient(circle at 35% 30%, #34363D, #111216 70%);
+    box-shadow: inset 0 0 0 1.5px rgba(214, 186, 128, .85), 0 0 0 4px rgba(255, 255, 255, .9), 0 0 0 5px rgba(184, 151, 90, .35), 0 12px 20px -10px rgba(0, 0, 0, .5);
+  }
+  .card__icon svg { width: 28px; height: 28px; }
+  .card__title { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; font: 600 18px/1.3 var(--xc-serif); letter-spacing: .14em; }
+  .card__title svg { width: 14px; height: 14px; color: var(--gold); transition: transform .3s; }
+  .card:hover .card__title svg { transform: translateX(3px); }
+  .card__desc { margin: 0; font-size: 13px; line-height: 1.85; color: #66625A; letter-spacing: .06em; }
+  .card__ribbon { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; width: 100%; pointer-events: none; }
+
+  /* ---------- 經營原則 ---------- */
+  .principles { position: relative; max-width: 1180px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 72px) 88px; text-align: center; }
+  .principles__title { margin: 0; font: 600 28px/1.4 var(--xc-serif); letter-spacing: .3em; }
+  .divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px auto 0; width: min(420px, 80%); color: var(--gold); }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+  .divider svg { width: 16px; height: 16px; }
+  .principles__lead { max-width: 34em; margin: 22px auto 0; color: var(--ink-2); line-height: 2; letter-spacing: .1em; }
+  .plist { display: grid; grid-template-columns: repeat(4, 1fr); margin: 56px 0 0; padding: 0; list-style: none; }
+  .plist li { position: relative; padding: 6px 20px; }
+  .plist li + li::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: linear-gradient(180deg, transparent, rgba(184, 151, 90, .6), transparent); }
+  .plist svg { width: 34px; height: 34px; color: var(--gold); }
+  .plist h3 { margin: 14px 0 6px; font: 600 18px/1.4 var(--xc-serif); letter-spacing: .2em; }
+  .plist p { margin: 0; font-size: 13px; color: #6E685E; letter-spacing: .08em; line-height: 1.8; }
+
+  .hero__tail { height: 72px; }
+  .hero__band { display: none; }
+  .foot { position: relative; padding: 30px clamp(20px, 5vw, 72px) calc(30px + env(safe-area-inset-bottom)); background: #121419; color: rgba(234, 219, 184, .7); font-size: 12px; letter-spacing: .14em; text-align: center; }
+  .foot::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+  /* ---------- 動態 ---------- */
+  .flow { stroke-dasharray: 260 1400; animation: flow 14s linear infinite; }
+  .flow--b { animation-duration: 19s; animation-delay: -6s; }
+  .flow--c { animation-duration: 23s; animation-delay: -11s; }
+  @keyframes flow { to { stroke-dashoffset: -1660; } }
+  .drift { animation: drift 22s ease-in-out infinite alternate; transform-box: fill-box; }
+  .drift--b { animation-duration: 28s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-26px, 14px, 0) rotate(-.6deg); } }
+  .twinkle { animation: twinkle 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.55); } 50% { opacity: 1; transform: scale(1); } }
+
+  .in { opacity: 0; animation: rise 1.1s cubic-bezier(.2, .7, .1, 1) forwards; }
+  .in--logo { animation-name: reveal; animation-duration: 1.6s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes reveal { from { opacity: 0; transform: scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .drift, .twinkle, .mark__glint svg { animation: none !important; }
+    .in { animation: none; opacity: 1; }
+  }
+
+  .install-tip { position: fixed; right: clamp(18px, 4vw, 56px); top: 78px; z-index: 30; max-width: 280px; padding: 14px 18px; border-radius: 14px; background: #fff; color: var(--obsidian); font-size: 13px; line-height: 1.8; box-shadow: inset 0 0 0 1px rgba(184, 151, 90, .45), 0 20px 40px -20px rgba(0, 0, 0, .45); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .install-tip.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .install-tip b { font-weight: 500; color: var(--gold-deep); }
+
+  /* ---------- 響應式 ---------- */
+  @media (max-width: 1080px) {
+    .abilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bar__links .bar__link, .bar__sep { display: none; }
+  }
+  @media (max-width: 860px) {
+    .hero { min-height: auto; }
+    .hero__inner { grid-template-columns: 1fr; min-height: 0; padding-top: 28px; text-align: center; gap: 8px; }
+    .mark { width: min(92%, 460px); }
+    .copy { padding-left: 0; }
+    .copy::before { display: none; }
+    .copy__title { letter-spacing: .12em; }
+    .copy__title span + span { padding-left: 0; }
+    .copy__desc { margin-left: auto; margin-right: auto; }
+    .entries { flex-direction: column; align-items: stretch; max-width: 420px; margin: 30px auto 0; }
+    .entry__btn { width: 100%; }
+    .entry__note { padding-left: 0; text-align: center; }
+    .abilities { margin-top: 44px; }
+    .fx-bl { display: none; }
+    .hero__fx { height: 900px; }
+    .hero__tail { height: 96px; }
+    .hero__band { display: block; position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; z-index: 1; }
+    .principles__lead { text-wrap: balance; }
+    .plist { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+    .plist li:nth-child(3)::before { display: none; }
+  }
+  @media (max-width: 520px) {
+    .bar { height: 60px; }
+    .hero { padding-top: 60px; }
+    .bar__mark { width: 58px; height: 36px; }
+    .bar__name { font-size: 12px; letter-spacing: .2em; }
+    .bar__pill { height: 34px; padding: 0 12px; font-size: 12px; letter-spacing: .08em; }
+    .copy__title { font-size: 27px; }
+    .copy__desc { font-size: 14px; letter-spacing: .06em; }
+    .abilities { gap: 12px; padding: 0 16px; }
+    .card { grid-template-columns: 1fr; gap: 10px; min-height: 0; padding: 18px 16px 40px; text-align: left; }
+    .card__icon { width: 48px; height: 48px; box-shadow: inset 0 0 0 1.2px rgba(214, 186, 128, .85), 0 0 0 3px rgba(255, 255, 255, .9), 0 0 0 4px rgba(184, 151, 90, .3), 0 10px 16px -8px rgba(0, 0, 0, .5); }
+    .card__icon svg { width: 22px; height: 22px; }
+    .card__title { font-size: 16px; letter-spacing: .08em; margin: 2px 0 4px; }
+    .card__desc { font-size: 12px; letter-spacing: .02em; }
+    .card__ribbon { height: 34px; }
+    .principles { padding-top: 72px; padding-bottom: 64px; }
+    .principles__title { font-size: 23px; }
+    .plist li { padding: 6px 10px; }
+    .plist h3 { font-size: 16px; letter-spacing: .12em; }
+    .plist p { font-size: 12px; letter-spacing: .02em; }
+  }
+</style>
+</head>
+<body class="home" data-app="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star4" viewBox="0 0 24 24"><path d="M12 0c.55 6.6 5.4 11.45 12 12-6.6.55-11.45 5.4-12 12-.55-6.6-5.4-11.45-12-12C6.6 11.45 11.45 6.6 12 0z"/></symbol>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B8975A" stop-opacity="0"/><stop offset=".25" stop-color="#E8D3A2"/><stop offset=".55" stop-color="#B8975A"/><stop offset=".8" stop-color="#F3E3BC"/><stop offset="1" stop-color="#B8975A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gObsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E0F12"/><stop offset=".42" stop-color="#2B2D33"/><stop offset=".5" stop-color="#4A4B50"/><stop offset=".58" stop-color="#22242A"/><stop offset="1" stop-color="#0B0C0F"/>
+    </linearGradient>
+    <linearGradient id="gCard" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0F1014"/><stop offset=".5" stop-color="#3A3B41"/><stop offset="1" stop-color="#111216"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header class="bar">
+  <a class="bar__brand" href="index.html" aria-label="星慈・關係經營管理中心 首頁">
+    <span class="bar__mark" aria-hidden="true"></span>
+    <span class="bar__name">關係經營管理中心</span>
+  </a>
+  <nav class="bar__links" aria-label="入口">
+    <a class="bar__link" href="shop/index.html">叫貨專區</a>
+    <a class="bar__link" href="studio/index.html">經營後台</a>
+    <span class="bar__sep" aria-hidden="true"></span>
+    <button class="bar__pill" type="button" id="install">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8v6M9 11.5l3 3 3-3"/></svg>
+      <span>加入主畫面</span>
+    </button>
+  </nav>
+</header>
+<div class="install-tip" id="installTip" role="status">
+  iPhone：Safari 下方<b>分享</b>，選擇<b>加入主畫面</b>。<br>Android：Chrome 右上<b>選單</b>，選擇<b>安裝應用程式</b>。
+</div>
+
+<main>
+  <section class="hero" aria-label="品牌主視覺">
+    <svg class="hero__fx" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- 珍珠緞面光澤 -->
+      <g opacity=".75" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+        <path d="M-80 520 C 260 380, 520 300, 900 330 S 1380 470, 1560 380" stroke-width="70" opacity=".35" class="drift"/>
+        <path d="M-60 260 C 300 150, 700 120, 1060 210" stroke-width="40" opacity=".4" class="drift drift--b"/>
+      </g>
+      <!-- 左下黑曜石緞帶 -->
+      <g class="drift fx-bl">
+        <path d="M-120 760 C 120 640, 360 650, 560 760 S 860 930, 1000 990 L -120 990 Z" fill="url(#gObsidian)"/>
+        <path d="M-120 700 C 140 600, 380 610, 600 735 S 900 900, 1060 960" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+        <path d="M-120 700 C 140 600, 380 610, 600 735 S 900 900, 1060 960" fill="none" stroke="#F3E3BC" stroke-width="2.4" class="flow" stroke-linecap="round"/>
+      </g>
+      <!-- 右上黑曜石緞帶 -->
+      <g class="drift drift--b">
+        <path d="M1010 -40 C 1150 40, 1260 120, 1520 110 L 1520 -40 Z" fill="url(#gObsidian)"/>
+        <path d="M940 -30 C 1100 70, 1250 150, 1520 150" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
+        <path d="M940 -30 C 1100 70, 1250 150, 1520 150" fill="none" stroke="#F3E3BC" stroke-width="2" class="flow flow--b" stroke-linecap="round"/>
+      </g>
+      <!-- 香檳金細線（貫穿主視覺） -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M-40 610 C 300 470, 560 560, 760 520 S 1180 360, 1490 430" stroke="url(#gGold)" stroke-width="1.1" opacity=".75"/>
+        <path d="M-40 610 C 300 470, 560 560, 760 520 S 1180 360, 1490 430" stroke="#F6E7C3" stroke-width="1.6" class="flow flow--c"/>
+        <path d="M680 900 C 820 760, 1060 700, 1490 720" stroke="url(#gGold)" stroke-width=".9" opacity=".6"/>
+      </g>
+      <!-- 星芒 -->
+      <g fill="#C9A86A">
+        <use href="#star4" x="1188" y="196" width="18" height="18" class="twinkle" style="animation-delay:-.6s"/>
+        <use href="#star4" x="1320" y="560" width="12" height="12" class="twinkle" style="animation-delay:-2.1s"/>
+        <use href="#star4" x="148" y="168" width="14" height="14" class="twinkle" style="animation-delay:-3.2s"/>
+        <use href="#star4" x="760" y="140" width="10" height="10" class="twinkle" style="animation-delay:-1.4s"/>
+        <use href="#star4" x="1040" y="650" width="16" height="16" class="twinkle" style="animation-delay:-2.8s"/>
+        <use href="#star4" x="96" y="470" width="9" height="9" class="twinkle" style="animation-delay:-.2s"/>
+      </g>
+    </svg>
+
+    <div class="hero__inner">
+      <div class="mark in in--logo">
+        <img src="assets/img/logo-wordmark.png" alt="星慈 關係經營管理中心" width="1150" height="850">
+        <span class="mark__glint" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFF8E6"/><stop offset=".5" stop-color="#F0D9A4"/><stop offset="1" stop-color="#C9A86A"/></radialGradient></defs><path fill="url(#gl)" d="M12 0c.4 6.9 5.1 11.6 12 12-6.9.4-11.6 5.1-12 12-.4-6.9-5.1-11.6-12-12C6.9 11.6 11.6 6.9 12 0z"/></svg></span>
+      </div>
+
+      <div class="copy">
+        <h1 class="copy__title in" style="animation-delay:.55s"><span>每一份信任，</span><span>都值得被好好經營</span></h1>
+        <p class="copy__desc in" style="animation-delay:.75s">直屬代理叫貨、貨款帳務、出貨進度與關係節點的整合管理中心。</p>
+        <div class="entries">
+          <div class="entry in" style="animation-delay:.95s">
+            <a class="entry__btn entry__btn--dark" href="shop/index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg>
+              直屬代理・叫貨專區
+              <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <span class="entry__note">級別價叫貨、貨款餘額與出貨進度</span>
+          </div>
+          <div class="entry in" style="animation-delay:1.1s">
+            <a class="entry__btn entry__btn--light" href="studio/index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.5 5 4.5 9 9.5 9.5-5 .5-9 4.5-9.5 9.5-.5-5-4.5-9-9.5-9.5 5-.5 9-4.5 9.5-9.5z"/></svg>
+              星慈・經營後台
+              <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+            <span class="entry__note">叫貨核對、關係名單與業績總覽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="abilities" aria-label="系統能力">
+      <a class="card in" style="animation-delay:1.3s" href="shop/index.html#/shop">
+        <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 9.5h18M16 14h2"/><path d="M6 6l9-2.5 1.5 2.5"/></svg></span>
+        <span><span class="card__title">叫貨與貨款<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        <p class="card__desc">級別價即時試算、預扣與扣款明細</p></span>
+        <svg class="card__ribbon" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L0 34 C 70 18, 150 44, 300 12 L300 46 Z" fill="url(#gCard)"/><path d="M0 30 C 70 14, 150 40, 300 8" fill="none" stroke="url(#gGold)" stroke-width="1.2"/></svg>
+      </a>
+      <a class="card in" style="animation-delay:1.4s" href="shop/index.html#/shipments">
+        <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+        <span><span class="card__title">出貨進度<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        <p class="card__desc">備貨、出貨與物流單號的全程追蹤</p></span>
+        <svg class="card__ribbon" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L0 22 C 90 40, 190 6, 300 26 L300 46 Z" fill="url(#gCard)"/><path d="M0 18 C 90 36, 190 2, 300 22" fill="none" stroke="url(#gGold)" stroke-width="1.2"/></svg>
+      </a>
+      <a class="card in" style="animation-delay:1.5s" href="studio/index.html#/relations">
+        <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 18.4S3 15 3 10.6A3.3 3.3 0 0 1 8.6 8.4a3.3 3.3 0 0 1 5.6 2.2c0 1.2-.4 2.3-1 3.3"/><path d="M15.6 20.5s-4.4-2.7-4.4-6.1a2.6 2.6 0 0 1 4.4-1.8 2.6 2.6 0 0 1 4.4 1.8c0 3.4-4.4 6.1-4.4 6.1z"/></svg></span>
+        <span><span class="card__title">關係經營<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        <p class="card__desc">回訪節點、重要日子與 LINE 訊息預覽</p></span>
+        <svg class="card__ribbon" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L0 14 C 110 36, 200 30, 300 34 L300 46 Z" fill="url(#gCard)"/><path d="M0 10 C 110 32, 200 26, 300 30" fill="none" stroke="url(#gGold)" stroke-width="1.2"/></svg>
+      </a>
+      <a class="card in" style="animation-delay:1.6s" href="studio/index.html#/performance">
+        <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16.5v-3M10.5 16.5v-6M14.5 16.5v-4.5M18.5 16.5V8"/><path d="M5.5 10.5l4.5-4 4 2.5 5-4.5"/></svg></span>
+        <span><span class="card__title">業績洞察<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+        <p class="card__desc">組織業績、上級利潤與經營排行總覽</p></span>
+        <svg class="card__ribbon" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L0 30 C 80 8, 220 46, 300 16 L300 46 Z" fill="url(#gCard)"/><path d="M0 26 C 80 4, 220 42, 300 12" fill="none" stroke="url(#gGold)" stroke-width="1.2"/></svg>
+      </a>
+    </div>
+    <div class="hero__tail" aria-hidden="true"></div>
+    <svg class="hero__band" viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 L0 70 C 90 30, 200 100, 390 40 L390 120 Z" fill="url(#gObsidian)"/>
+      <path d="M0 62 C 90 22, 200 92, 390 32" fill="none" stroke="url(#gGold)" stroke-width="1.4"/>
+      <path d="M0 62 C 90 22, 200 92, 390 32" fill="none" stroke="#F3E3BC" stroke-width="1.6" class="flow"/>
+    </svg>
+  </section>
+
+  <section class="principles" aria-labelledby="pTitle">
+    <h2 class="principles__title" id="pTitle">經營原則</h2>
+    <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#star4"/></svg></div>
+    <p class="principles__lead">價格、帳務與關係，同一份資料前後台同步，每一筆數字都有來處。</p>
+    <ul class="plist">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg>
+        <h3>價格鎖定</h3><p>送出當下的單價與計價規則</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <h3>帳務留痕</h3><p>只增不改的貨款明細與沖正</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 12.5c.2 1.6 1.4 2.8 3 3-1.6.2-2.8 1.4-3 3-.2-1.6-1.4-2.8-3-3 1.6-.2 2.8-1.4 3-3z"/></svg>
+        <h3>節點提醒</h3><p>叫貨、回訪與重要日子排程</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/><path d="M8 10.5h8"/></svg>
+        <h3>訊息預覽</h3><p>LINE 發送前的逐則確認畫面</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">© 2026 星慈・關係經營管理中心</footer>
+
+<script>
+  /* PWA：安裝提示（service worker 於正式部署時啟用，見 sw.js） */
+  (function () {
+    var deferred = null;
+    var btn = document.getElementById('install');
+    var tip = document.getElementById('installTip');
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    btn.addEventListener('click', function () {
+      if (deferred) { deferred.prompt(); deferred = null; return; }
+      tip.classList.toggle('is-on');
+      clearTimeout(tip._t); tip._t = setTimeout(function () { tip.classList.remove('is-on'); }, 6000);
+    });
+    var XC_ENABLE_SW = false;
+    if (XC_ENABLE_SW && 'serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  })();
+</script>
+</body>
+</html>
